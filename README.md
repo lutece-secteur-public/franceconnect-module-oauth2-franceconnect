@@ -20,68 +20,43 @@ Ce module oath2 FranceConnect est également utilisé par le Module d'authentifi
 
 ## Configuration
 
-Configurer le fichier de context du plugin (WEB-INF/conf/plugins/oauth2-franceconnect_context.xml).
+Les beans du module (serveur, client, callback handler `franceConnectHandler` et data client `userinfo`) sont produits par CDI et configurés par le fichier de propriétés du plugin (`WEB-INF/conf/plugins/ouath2-franceconnect.properties`), à surcharger dans `WEB-INF/conf/override/plugins/`.
 
 Il faut notamment paramétrer :
  
 * Les adresses des WebServices la plate-forme FranceConnect (end points)
 * Vos identifiants (id, secret) qui vous auront été fournit par FranceConnect
 * L'adresse du Callback du plugin (NB : Cette adresse doit être enregistrée et associée à votre ID Client auprès FranceConnect.Tout changement de serveur doit faire l'objet d'un nouvel enregistrement)
-doit ensuite être paramétré avec les informationsdu service client (id, secret et callback) :
-
 
 ```
-           
-     
-       <bean id="oauth2-franceconnect.server" class="fr.paris.lutece.plugins.oauth2.business.AuthServerConf" >
-         <property name="issuer" value="http://fcp.integ01.dev-franceconnect.fr"/ >
-         <property name="authorizationEndpointUri" value="https://fcp.integ01.dev-franceconnect.fr/api/v1/authorize"/ >
-         <property name="tokenEndpointUri" value="https://fcp.integ01.dev-franceconnect.fr/api/v1/token"/ >
-         <property name="logoutEndpointUri" value="https://fcp.integ01.dev-franceconnect.fr/api/v1/logout"/ >
-     </bean > 
-    
-     <bean id="oauth2-franceconnect.client" class="fr.paris.lutece.plugins.oauth2.business.AuthClientConf" >
-         <property name="clientId" value="**** à renseigner **** "/ >
-         <property name="clientSecret" value="**** à renseigner **** "/ >
-         <property name="redirectUri" value="**** à renseigner **** "/ >
-     </bean >       
-    
-    
-       <bean id="oauth2-franceconnect.callbackHandler" class="fr.paris.lutece.plugins.oauth2.web.CallbackHandler"  >
-         <property name="handlerName" value="franceConnectHandler"/ >
-         <property name="authServerConf" ref="oauth2-franceconnect.server"/ >
-         <property name="authClientConf" ref="oauth2-franceconnect.client"/ >
-         <property name="jWTParser" ref="oauth2.jwtParser"/ >
-     </bean > 
-    
-     
-    
-     <bean id="oauth2-franceconnect.userInfoClient" class="fr.paris.lutece.plugins.oauth2.modules.franceconnect.dataclient.UserInfoDataClient" >
-         <property name="name" value="userinfo" / >
-         <property name="dataServerUri" value="https://fcp.integ01.dev-franceconnect.fr/api/v1/userinfo"/ >
-         <property name="tokenMethod" value="HEADER"/ >
-         <property name="scope" >
-             <set value-type="java.lang.String" >
-                 <value >openid </value >
-                 <value >profile </value >
-                 <value >email </value >
-                 <value >address </value >
-                 <value >phone </value >
-             </set >
-         </property >
-         <!-- Optional eIDAS management -- >
-         <!--
-         <property name="acrValuesSet" >
-             <set value-type="java.lang.String" >
-                 <value >eidas2 </value >
-             </set >
-         </property >
-        -- >
-     </bean >
+# Serveur FranceConnect (bean oauth2-franceconnect.server)
+# oidcDiscovery=true : seul l'issuer est lu, les end points viennent de <issuer>/.well-known/openid-configuration
+oauth2-franceconnect.server.oidcDiscovery=false
+oauth2-franceconnect.server.issuer=http://fcp.integ01.dev-franceconnect.fr
+oauth2-franceconnect.server.authorizationEndpointUri=https://fcp.integ01.dev-franceconnect.fr/api/v1/authorize
+oauth2-franceconnect.server.tokenEndpointUri=https://fcp.integ01.dev-franceconnect.fr/api/v1/token
+oauth2-franceconnect.server.logoutEndpointUri=https://fcp.integ01.dev-franceconnect.fr/api/v1/logout
 
- </beans >
+# Client FranceConnect (bean oauth2-franceconnect.client)
+oauth2-franceconnect.client.clientId=**** à renseigner ****
+oauth2-franceconnect.client.clientSecret=**** à renseigner ****
+oauth2-franceconnect.client.redirectUri=**** à renseigner ****
 
+# Callback handler franceConnectHandler (bean oauth2-franceconnect.callbackHandler)
+oauth2-franceconnect.callbackHandler.server=oauth2-franceconnect.server
+oauth2-franceconnect.callbackHandler.client=oauth2-franceconnect.client
+oauth2-franceconnect.callbackHandler.jwtParser=oauth2.jjwtJWTParser
+oauth2-franceconnect.callbackHandler.default=false
 
+# Data client userinfo (bean oauth2-franceconnect.userInfoClient)
+oauth2-franceconnect.dataclient.userinfo.dataServerUri=https://fcp.integ01.dev-franceconnect.fr/api/v1/userinfo
+oauth2-franceconnect.dataclient.userinfo.tokenMethod=HEADER
+oauth2-franceconnect.dataclient.userinfo.scopes=openid,profile,email,address,phone
+oauth2-franceconnect.dataclient.userinfo.server=oauth2-franceconnect.server
+oauth2-franceconnect.dataclient.userinfo.client=oauth2-franceconnect.client
+oauth2-franceconnect.dataclient.userinfo.jwtParser=oauth2.jjwtJWTParser
+# Optional eIDAS management
+#oauth2-franceconnect.dataclient.userinfo.acrValues=eidas2
 ```
 
 
