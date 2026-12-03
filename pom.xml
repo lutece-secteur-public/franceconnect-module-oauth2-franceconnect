@@ -3,14 +3,14 @@
 	<parent>
 		<artifactId>lutece-global-pom</artifactId>
 		<groupId>fr.paris.lutece.tools</groupId>
-		<version>7.0.2</version>
+		<version>8.0.3</version>
 	</parent>
 
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>fr.paris.lutece.plugins</groupId>
 	<artifactId>module-oauth2-franceconnect</artifactId>
 	<packaging>lutece-plugin</packaging>
-	<version>1.0.2-SNAPSHOT</version>
+	<version>2.0.0-SNAPSHOT</version>
 	<name>Lutece oauth2 franceconnect module</name>
 
 	<repositories>
@@ -23,22 +23,33 @@
 	</repositories>
 
 	<dependencies>
+		<!-- Declared first: the core sets the version of library-core-utils (enforcer RequireUpperBoundDeps) -->
+		<dependency>
+			<groupId>fr.paris.lutece</groupId>
+			<artifactId>lutece-core</artifactId>
+			<version>[8.0.0,)</version>
+			<type>lutece-core</type>
+		</dependency>
 		<dependency>
 			<groupId>fr.paris.lutece.plugins</groupId>
 			<artifactId>plugin-oauth2</artifactId>
-			<version>[2.0.0-SNAPSHOT,2.9.9)</version>
+			<version>[3.0.0,)</version>
 			<type>lutece-plugin</type>
 		</dependency>
          <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>2.11.0</version>
+        </dependency>
+        <dependency>
+            <groupId>fr.paris.lutece.plugins</groupId>
+            <artifactId>library-lutece-unit-testing</artifactId>
+            <type>jar</type>
+            <scope>test</scope>
         </dependency>
 	</dependencies>
 
 	<properties>
 		<componentName>module oauth2 franceconnect</componentName>
-		<jiraProjectName>MOF</jiraProjectName>
 	</properties>
 
 	<scm>
